@@ -100,8 +100,8 @@ export const CONCEPTS: ConceptCard[] = [
     body: 'An elliptic-curve point has two coordinates (x, y), but y is determined by x up to a sign. Compressed pubkeys store x plus a one-byte parity prefix (02/03). Uncompressed (04 ‖ x ‖ y) is 65 bytes and almost never seen in modern wallets.',
   },
   {
-    title: 'Address checksums catch typos, not attacks',
-    body: 'Base58Check and Bech32 both append a checksum so a wallet refuses to send to a mistyped address. The checksum is mathematics; it does not prove who controls the address, only that the string was not corrupted in transit.',
+    title: 'What address checksums can detect',
+    body: 'Base58Check and Bech32 add checksums that detect many accidental changes. Some changes can still pass. A valid checksum means the address passes its format’s consistency check. Verify the destination with its intended recipient.',
   },
   {
     title: 'Hardened vs normal derivation',
@@ -136,8 +136,8 @@ export const SAFETY: SafetyCard[] = [
     body: 'The chain is entropy → words (+ optional passphrase) → 64-byte seed → BIP-32 master key → child keys → signatures, and each layer is enough to move whatever hangs below it. Anyone with the words takes everything; anyone with one leaked child key takes that address\u2019s coins without ever seeing the words. There is no support line that can reverse a theft. Back the phrase up on paper or steel, not in a screenshot, cloud note, or password manager that syncs to a hacked phone.',
   },
   {
-    title: 'The checksum is typo protection, not security',
-    body: 'A correct checksum only means the address or phrase was typed cleanly. It does NOT mean the address belongs to who you think, or that a phrase is safe to fund. Always verify a destination address out of band before sending non-trivial amounts.',
+    title: 'Verify the intended address or phrase',
+    body: 'A valid checksum means the address or phrase passes its format’s consistency check. Some mistakes can still produce another valid string. Verify a destination address through a separate trusted channel before sending funds.',
   },
 ];
 

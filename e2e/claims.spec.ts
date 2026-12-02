@@ -473,6 +473,23 @@ test('flipping one entropy bit re-indexes its band and the badge tracks the reco
   await expect(page.locator('button.bip39-bit--cs')).toHaveCount(0);
 });
 
+test('all editable entropy bits have a 24 by 24 CSS pixel target', async ({ page }) => {
+  await page.goto('.');
+  await generateMnemonic(page);
+  const buttons = page.locator('button.bip39-bit');
+  await expect(buttons).toHaveCount(128);
+  for (const width of [320, 380, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const undersized = await buttons.evaluateAll(elements =>
+      elements.filter(el => {
+        const { width, height } = el.getBoundingClientRect();
+        return width < 24 || height < 24;
+      }).length,
+    );
+    expect(undersized, `undersized entropy buttons at ${width}px`).toBe(0);
+  }
+});
+
 // ===========================================================================
 // 5b. The other half of the checksum lesson
 //

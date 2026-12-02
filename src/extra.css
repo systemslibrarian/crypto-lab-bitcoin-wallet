@@ -771,6 +771,8 @@
 }
 .bip39-band {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 2px;
   padding: 4px;
   border-radius: var(--radius-sm);
@@ -778,7 +780,8 @@
   border: 1px solid var(--line);
 }
 .bip39-bit {
-  width: 20px;
+  flex: 0 0 24px;
+  width: 24px;
   height: 26px;
   padding: 0;
   min-height: 0;
