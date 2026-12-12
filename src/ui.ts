@@ -273,6 +273,12 @@ function renderKeyToAddress(): HTMLElement {
       text:
         'A private key is the secret. Everything else — public key, address, even the WIF backup — is derived from it. Click Generate to make a fresh key in your browser and watch each transform happen.',
     }),
+    el('p', {
+      html:
+        '<strong>Curve, key, address, signature:</strong> secp256k1 supplies the group in which the public point is Q = d·G. The address formats below hash and encode that public key; they do not encrypt the private key. ' +
+        '<a href="https://www.secg.org/sec2-v2.pdf">P-256 (secp256r1) is a different curve</a> and cannot be substituted while keeping the same keys or addresses. Bitcoin uses ECDSA for the legacy and SegWit v0 spends associated with these addresses; ' +
+        '<a href="https://bips.dev/340/">BIP 340 Schnorr</a> uses the same secp256k1 curve for <a href="https://bips.dev/341/">Taproot</a>. This lab derives P2PKH and P2WPKH addresses; it does not construct Taproot addresses or sign transactions.',
+    }),
   );
 
   const controls = el('div', { class: 'panel-card key-controls' });
@@ -1281,6 +1287,13 @@ function renderFooter(): HTMLElement {
     'aria-label': 'Scripture',
   });
   footer.append(
+    el('p', {
+      class: 'footer-links',
+      html:
+        'Sources: <a href="https://www.secg.org/sec2-v2.pdf">SEC 2 v2.0 §2.4 (curve parameters)</a> · ' +
+        '<a href="https://bips.dev/340/">BIP 340 (Schnorr)</a> · <a href="https://bips.dev/341/">BIP 341 (Taproot)</a>. ' +
+        'Secondary reading: <a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9">Ashutoshkumarsingh, Explaining secp256k1 vs P-256 (25 January 2026)</a>; its deployment advice predates the December policy changes.',
+    }),
     el('p', {
       class: 'footer-links',
       html:

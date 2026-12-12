@@ -59,6 +59,14 @@ npm run dev
 
 No environment variables, no API keys, no servers — everything runs client-side. The build bundles `@noble/secp256k1`, `@noble/hashes`, and the in-repo BIP-39 wordlist + QR-code encoder into a single static JS file deployed straight to GitHub Pages, with no remote services and no telemetry. Additional scripts: `npm test` (Vitest known-answer + property tests for the crypto — BIP-39/BIP-32 vectors, Base58Check, Bech32, HD derivation, and the QR encoder), `npm run build` (tsc + production build to `dist/`), `npm run preview` (serve the built `dist/` locally), `npm run test:e2e` (the whole Playwright suite — functional claims plus the axe-core WCAG 2.2 gate), `npm run test:claims` and `npm run test:a11y` (either half on its own), and `npm run test:legacy-e2e` (the older Puppeteer flow, kept until its remaining unique assertions are migrated). `npm test` runs only the Vitest unit suite.
 
+## Curve, address and signature references
+
+**secp256k1 is the curve; ECDSA and Schnorr are signature schemes that use it.** The public point is `Q = d·G`. P2PKH and P2WPKH addresses hash and encode its public-key representation; they are not encrypted private keys. P-256 (secp256r1) uses different domain parameters and is not an interchangeable name for Bitcoin's curve. This lab derives P2PKH and P2WPKH addresses, not Taproot addresses or signed transactions.
+
+- [SEC 2 v2.0, §2.4](https://www.secg.org/sec2-v2.pdf) — primary secp256k1 and secp256r1 parameter definitions.
+- [BIP 340](https://bips.dev/340/) and [BIP 341](https://bips.dev/341/) — Schnorr signatures and Taproot, a distinct construction from the address pipeline shown here.
+- [Ashutoshkumarsingh: Explaining secp256k1 vs P-256](https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9) (25 January 2026) — secondary comparison. Use the primary specifications for exact parameters; the article's deployment advice predates the December policy changes.
+
 ## Related Demos
 
 - [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — secp256k1 ECDSA signing and nonce-reuse failures, the curve that spends Bitcoin.
