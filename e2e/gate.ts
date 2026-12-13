@@ -436,4 +436,21 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await expect(d).toHaveAttribute('open', '');
     await scanAt(`disclosure ${i + 1} of ${count} open`);
   }
+
+  // ── Student-written Python Challenge, success and error ────────────────
+  await page.goto('./#challenge');
+  await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+  const worked = page.locator('#student-worked');
+  if ((await worked.getAttribute('open')) === null) await worked.locator('summary').click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge completes a checksum-valid substitution');
+
+  await page.locator('#student-code').fill('def build_input() -> bytes:\n    return "not bytes"\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await scanAt('Challenge reports a wrong return type');
 }

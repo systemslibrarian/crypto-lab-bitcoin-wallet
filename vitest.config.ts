@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 // vitest (they need a real browser + preview server).
 export default defineConfig({
   test: {
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
     environment: 'node',
   },

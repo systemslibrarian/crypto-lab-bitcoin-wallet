@@ -9,6 +9,7 @@ import {
   privToWif,
   mnemonicToSeed,
   entropyToMnemonic,
+  isBip39EnglishWordlist,
   validateMnemonic,
   masterKeyFromSeed,
   deriveChild,
@@ -90,6 +91,22 @@ describe('Base58Check / address pipeline (known answers)', () => {
 });
 
 describe('BIP-39 mnemonic ↔ seed (official Trezor test vectors)', () => {
+  it('pins the permitted entropy widths and exact official 2,048-word vocabulary', () => {
+    expect(isBip39EnglishWordlist(WORDLIST)).toBe(true);
+    expect(isBip39EnglishWordlist(WORDLIST.slice(0, 2047))).toBe(false);
+    const substituted = [...WORDLIST];
+    substituted[2047] = 'not-the-official-final-word';
+    expect(isBip39EnglishWordlist(substituted)).toBe(false);
+    for (const length of [16, 20, 24, 28, 32]) {
+      expect(() => entropyToMnemonic(new Uint8Array(length), WORDLIST)).not.toThrow();
+    }
+    for (const length of [0, 15, 17, 31, 33]) {
+      expect(() => entropyToMnemonic(new Uint8Array(length), WORDLIST)).toThrow(/16, 20, 24, 28 or 32/);
+    }
+    expect(() => entropyToMnemonic(new Uint8Array(16), substituted)).toThrow(/exact official 2,048-word/);
+    expect(validateMnemonic('abandon '.repeat(11) + 'about', substituted)).toBe(false);
+  });
+
   it('12× "abandon" + "about" is a valid mnemonic', () => {
     const m =
       'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';

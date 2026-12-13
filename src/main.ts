@@ -1,6 +1,7 @@
 import './style.css';
 import './extra.css';
 import { mountApp } from './ui';
+import { readingSectionMarkup } from './reading';
 import {
   deriveAddress,
   mnemonicToSeed,
@@ -91,14 +92,73 @@ function selfTest(): void {
   }
 }
 
+function installLearningAdditions(root: HTMLDivElement): void {
+  const hero = root.querySelector<HTMLElement>('.hero-panel');
+  const main = root.querySelector<HTMLElement>('#main-content');
+  if (!hero || !main) throw new Error('Hero or main content was not mounted.');
+
+  const callout = document.createElement('aside');
+  callout.className = 'challenge-callout';
+  callout.innerHTML = '<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>';
+  hero.insertAdjacentElement('afterend', callout);
+
+  const challenge = document.createElement('section');
+  challenge.id = 'challenge';
+  challenge.className = 'lab-section challenge-shell';
+  challenge.setAttribute('aria-label', 'Challenge');
+  challenge.innerHTML = '<p class="challenge-loading">Open this section to load the Python Challenge.</p>';
+  main.append(challenge);
+
+  const reading = document.createElement('section');
+  reading.id = 'lecture-reading';
+  reading.className = 'lab-section reading-section';
+  reading.setAttribute('aria-labelledby', 'lecture-reading-title');
+  reading.innerHTML = readingSectionMarkup();
+  main.insertAdjacentElement('afterend', reading);
+
+  let mounting: Promise<void> | undefined;
+  const mountChallenge = (): Promise<void> => {
+    if (mounting) return mounting;
+    mounting = import('./student-challenge').then(({ mountBitcoinWalletChallenge }) => {
+      challenge.replaceChildren();
+      mountBitcoinWalletChallenge(challenge);
+    });
+    return mounting;
+  };
+
+  const route = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', '#challenge');
+    }
+    if (location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+      void mountChallenge().then(() => {
+        if (location.hash === '#challenge') challenge.scrollIntoView({ block: 'start' });
+      });
+    }
+  };
+  window.addEventListener('hashchange', route);
+  callout.addEventListener('click', () => void mountChallenge());
+  route();
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      void mountChallenge();
+    }
+  }, { rootMargin: '300px 0px' });
+  observer.observe(challenge);
+}
+
 function boot(): void {
   const root = document.getElementById('app');
   if (!(root instanceof HTMLDivElement)) {
     throw new Error('#app root not found');
   }
   mountApp(root);
+  installLearningAdditions(root);
   wireThemeToggle();
   selfTest();
+  document.documentElement.dataset.appReady = 'true';
 }
 
 if (document.readyState === 'loading') {

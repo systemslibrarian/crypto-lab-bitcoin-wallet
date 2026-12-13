@@ -109,7 +109,11 @@ export const CONCEPTS: ConceptCard[] = [
   },
   {
     title: 'An xpub cannot sign — but plenty of other things can',
-    body: 'Sharing an extended public key lets a service derive every non-hardened descendant address and watch deposits, without being able to sign. That is how watch-only wallets work. It does not mean only the seed can spend: any private key below it spends its own outputs, and an xprv spends everything under it — this page prints exactly such a child private key and WIF in the derivation panel below. An xpub is also privacy-sensitive in its own right, because it reveals the whole derivable address graph.',
+    body: 'Sharing an extended public key lets a service derive every non-hardened descendant address and watch deposits, without being able to sign. That is how watch-only wallets work. But an xpub (including its chain code) plus any one matching non-hardened child private key reveals the parent private key by subtracting the public HMAC offset; the rest of that branch then falls with it. Hardened derivation prevents that particular parent-recovery relation. It still does not mean only the seed can spend: any private key below it spends its own outputs, and an xprv spends everything under it. An xpub is privacy-sensitive too, because it reveals the whole derivable address graph.',
+  },
+  {
+    title: 'Derivation is not threshold authorization',
+    body: 'BIP-32 deterministically produces many ordinary keys from one root; it does not split signing authority among people or devices. Multisignature and threshold-signature wallets are separate protocols with their own setup, recovery and availability assumptions. A threshold design can keep one compromised device from signing alone, but unavailable or malicious participants can still prevent a required quorum from completing a payment.',
   },
   {
     title: 'P2PKH vs P2WPKH',

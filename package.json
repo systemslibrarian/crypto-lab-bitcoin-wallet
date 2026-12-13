@@ -11,16 +11,19 @@
     "test:e2e": "playwright test",
     "test:claims": "playwright test e2e/claims.spec.ts",
     "test:a11y": "playwright test e2e/a11y.spec.ts",
-    "test:legacy-e2e": "node tests/browser-e2e.mjs"
+    "test:legacy-e2e": "node tests/browser-e2e.mjs",
+    "test:challenge-mutation": "node scripts/check-challenge-mutation.mjs"
   },
   "dependencies": {
     "@noble/hashes": "^2.5.0",
-    "@noble/secp256k1": "^3.2.0"
+    "@noble/secp256k1": "^3.2.0",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@axe-core/puppeteer": "^4.14.1",
     "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
     "axe-core": "^4.14.1",
     "puppeteer": "^25.19.0",
     "typescript": "^5.4.5",

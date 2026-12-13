@@ -9,8 +9,9 @@ import { boot, driveAllStates, expectBaselineNotStale, NARROW } from './gate';
  * the checksum refuses the phrase, validation run against a bad phrase and then
  * retired by an edit, an address derived at a native-segwit path, the
  * memorisation drill started and reset, and every disclosure opened by its own
- * summary. Every resulting state is scanned in both themes at desktop and phone
- * width.
+ * summary. The Python Challenge is then driven through a completed Build and a
+ * wrong-return-type error. Every resulting state is scanned in both supported
+ * desktop and phone configurations.
  *
  * See `gate.ts` for why nothing is injected into the page, why reduced motion
  * is asked for rather than forced, why every step is scanned rather than only

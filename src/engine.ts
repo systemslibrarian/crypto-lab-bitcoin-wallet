@@ -12,6 +12,9 @@ import { sha256 } from '@noble/hashes/sha2.js';
 import { ripemd160 } from '@noble/hashes/legacy.js';
 import { hmac } from '@noble/hashes/hmac.js';
 import { pbkdf2 } from '@noble/hashes/pbkdf2.js';
+import { WORDLIST as OFFICIAL_BIP39_ENGLISH } from './wordlist';
+
+Object.freeze(OFFICIAL_BIP39_ENGLISH);
 
 // ---- helpers ----
 export function bytesToHex(b: Uint8Array): string {
@@ -191,8 +194,25 @@ export function mnemonicToSeed(mnemonic: string, passphrase = ''): Uint8Array {
 import { sha512 } from '@noble/hashes/sha2.js';
 const sha512Hash = sha512;
 
+const BIP39_ENTROPY_BYTES = new Set([16, 20, 24, 28, 32]);
+const BIP39_ENGLISH_SHA256 = '187db04a869dd9bc7be80d21a86497d692c0db6abd3aa8cb6be5d618ff757fae';
+
+/** Pin the exact official English vocabulary, not merely any 2,048 strings. */
+export function isBip39EnglishWordlist(wordlist: readonly string[]): boolean {
+    if (wordlist === OFFICIAL_BIP39_ENGLISH) return true;
+    if (wordlist.length !== 2048 || new Set(wordlist).size !== 2048) return false;
+    const encoded = new TextEncoder().encode(wordlist.join('\n'));
+    return bytesToHex(sha256(encoded)) === BIP39_ENGLISH_SHA256;
+}
+
 // entropy -> mnemonic (BIP-39). entropy length must be 16/20/24/28/32 bytes.
 export function entropyToMnemonic(entropy: Uint8Array, wordlist: string[]): string {
+    if (!BIP39_ENTROPY_BYTES.has(entropy.length)) {
+        throw new Error('BIP-39 entropy must be exactly 16, 20, 24, 28 or 32 bytes.');
+    }
+    if (!isBip39EnglishWordlist(wordlist)) {
+        throw new Error('BIP-39 English encoding requires the exact official 2,048-word vocabulary.');
+    }
     const ENT = entropy.length * 8;
     const CS = ENT / 32;
     const checksum = sha256(entropy);
@@ -211,6 +231,7 @@ export function entropyToMnemonic(entropy: Uint8Array, wordlist: string[]): stri
 }
 
 export function validateMnemonic(mnemonic: string, wordlist: string[]): boolean {
+    if (!isBip39EnglishWordlist(wordlist)) return false;
     const words = mnemonic.trim().split(/\s+/);
     if (![12, 15, 18, 21, 24].includes(words.length)) return false;
     let bits = '';
