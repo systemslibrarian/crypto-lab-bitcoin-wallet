@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-12-13T08:02:47.668Z",
+  "tier": "B",
+  "baselinePassed": true,
+  "baselineArtifactSha256": "416fec97db783ec22dabce65a5a494f085a8099bcee44e065a1b5537c16d35a9",
+  "sourceSha256": "a1826413bf8c6bf10690a5ca8ad6df55d89500af833dc5a56e79b49391f129e6",
+  "mutation": {
+    "name": "Build win/lose condition inverted",
+    "owner": "accepts the independent known alternative and rejects original or changed-prefix phrases",
+    "mutantArtifactSha256": "d102f0124e328403a54a74d68aaa5066441c6ffb97350cd6f31e714dfa288362",
+    "killed": true
+  },
+  "restored": true,
+  "restoredArtifactSha256": "416fec97db783ec22dabce65a5a494f085a8099bcee44e065a1b5537c16d35a9"
+}
