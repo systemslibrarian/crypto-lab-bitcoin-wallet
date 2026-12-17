@@ -16,18 +16,18 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.5.0",
-    "@noble/secp256k1": "^3.2.0",
+    "@noble/secp256k1": "^3.3.0",
     "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@axe-core/puppeteer": "^4.14.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "axe-core": "^4.14.1",
     "puppeteer": "^25.19.0",
     "typescript": "^5.4.5",
-    "vite": "^8.4.1",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   },
   "allowScripts": {
