@@ -21,16 +21,18 @@ The lockfile selects `@noble/secp256k1` 3.2.0 and `@noble/hashes` 2.4.0. The sec
 
 The page has two interactive flows. **Generate key** makes a fresh secp256k1 private key, then walks the five-stage pipeline — private key (hex + WIF), compressed public key, HASH160, P2PKH `1...`, and P2WPKH `bc1...` — every transform shown with its real bytes. **Generate mnemonic** produces 16 bytes of entropy via `crypto.getRandomValues`, encodes them as a 12-word BIP-39 phrase, stretches the phrase with PBKDF2-HMAC-SHA512 into a 64-byte seed, and derives the BIP-32 master key. A **validate-mnemonic** input runs the checksum check on any pasted phrase (pass / fail badge — do not paste a real wallet phrase). A **path** field (default `m/44'/0'/0'/0/0`) plus a **receive index** spinner walk the BIP-32 derivation to a real address; bumping the index produces the next address from the same seed, which is what a wallet does every time you click "new address". The page is dark by default with a top-right `🌙/☀️` toggle that persists across visits.
 
-The exhibits are:
+The exhibits, in page order and under the numbers of the exhibit strip, are:
 
-1. **Watch the bytes flow** — an animated byte-flow diagram that, on Generate, carries the real public-key bytes into a SHA-256 box, then into a RIPEMD-160 box producing the 20-byte HASH160, then splits that one fingerprint into two encoders — Base58Check (`1...`) and Bech32 (`bc1...`) — so you *see* both address types commit to the same fingerprint rather than reading it asserted.
-2. **Key → Address pipeline** — the five real transforms (private key + WIF, compressed public key, HASH160, P2PKH, P2WPKH) each shown with its own bytes and a copy button, plus scannable QR codes for both addresses.
-3. **Bits → words: the BIP-39 encoder** — the 128 entropy bits + 4 checksum bits rendered as 132 colored bit-cells grouped into twelve 11-bit bands, each band's integer value indexing a word. Click any entropy bit to flip it and watch the affected word *and* the checksum band change; a one-click **Mangle the last word** button breaks the checksum on purpose and flips the badge to invalid, and its counterweight **Find a change the checksum misses** changes one word in a way the 4 bits do not detect — the badge and the validator both still say valid, and the note reports how many of the 128 single-bit changes to that phrase are invisible (typically about 8).
+1. **Key → Address** — the five real transforms (private key + WIF, compressed public key, HASH160, P2PKH, P2WPKH) each shown with its own bytes and a copy button, plus scannable QR codes for both addresses.
+2. **Watch the bytes flow** — an animated byte-flow diagram that, on Generate, carries the real public-key bytes into a SHA-256 box, then into a RIPEMD-160 box producing the 20-byte HASH160, then splits that one fingerprint into two encoders — Base58Check (`1...`) and Bech32 (`bc1...`) — so you *see* both address types commit to the same fingerprint rather than reading it asserted.
+3. **Seed phrase → HD wallet** — mnemonic → PBKDF2 seed → BIP-32 master key, a **Walk a derivation path** control (with a note that the leaf is an ordinary private key fed into the same Key → Address pipeline), a **Test yourself** memorize drill, and the first five receive addresses from one seed.
 4. **BIP-44 path breakdown** — `m/44'/0'/0'/0/0` rendered as labeled nodes (Purpose / Coin / Account / Change / Index), each captioned with what the number means and why it is hardened.
-5. **Seed → HD wallet** — mnemonic → PBKDF2 seed → BIP-32 master key, a **Walk a derivation path** control (with a note that the leaf is an ordinary private key fed into the same Key → Address pipeline), a **Test yourself** memorize drill, and the first five receive addresses from one seed.
-6. **Verified against the official spec** — a panel that recomputes the published BIP-32/BIP-39 constants (privkey = 1 P2PKH, the full 64-byte TREZOR seed, BIP-32 Test Vector 1 `xprv` **and** `xpub`) live in the browser and compares each whole value — the display truncates, the badge does not — showing a green match only on an exact hit, plus an inline glossary for spike terms (SegWit, witness version, Base58Check, Bech32, polymod, WIF).
-7. **Challenge** — write `build_input()` in Python: read a fresh public phrase and the official word list, and return the phrase with a different last word that the checksum still accepts. The worked solution, which tries every last word, wins every game; a random different last word wins with probability `127/2047`.
-8. **Further reading** — the five source records supporting the deterministic-wallet, BIP-32 leakage, BIP-39 checksum, and threshold-authorization boundaries, with verified DOI or official ePrint links.
+5. **Bits → words: the BIP-39 encoder** — the 128 entropy bits + 4 checksum bits rendered as 132 colored bit-cells grouped into twelve 11-bit bands, each band's integer value indexing a word. Click any entropy bit to flip it and watch the affected word *and* the checksum band change; a one-click **Mangle the last word** button breaks the checksum on purpose and flips the badge to invalid, and its counterweight **Find a change the checksum misses** changes one word in a way the 4 bits do not detect — the badge and the validator both still say valid, and the note reports how many of the 128 single-bit changes to that phrase are invisible (typically about 8).
+6. **Understand it** — the vocabulary of wallet software, and **Verified against the official spec**, a panel that recomputes the published BIP-32/BIP-39 constants (privkey = 1 P2PKH, the full 64-byte TREZOR seed, BIP-32 Test Vector 1 `xprv` **and** `xpub`) live in the browser and compares each whole value — the display truncates, the badge does not — showing a green match only on an exact hit, plus an inline glossary for spike terms (SegWit, witness version, Base58Check, Bech32, polymod, WIF).
+7. **Stay safe** — the rules of self-custody: do not fund keys made here, never enter a real phrase into a website, every layer below the words can spend, and verify the intended address or phrase.
+8. **Challenge** — write `build_input()` in Python: read a fresh public phrase and the official word list, and return the phrase with a different last word that the checksum still accepts. The worked solution, which tries every last word, wins every game; a random different last word wins with probability `127/2047`.
+
+After the exhibits, **Further reading** lists the five source records supporting the deterministic-wallet, BIP-32 leakage, BIP-39 checksum, and threshold-authorization boundaries, with verified DOI or official ePrint links.
 
 ## Challenge: change the last word and keep the checksum valid
 
@@ -71,14 +73,6 @@ npm run dev
 
 No environment variables, no API keys, no servers — everything runs client-side. The initial build bundles `@noble/secp256k1`, `@noble/hashes`, and the in-repo BIP-39 wordlist + QR-code encoder. The pinned Python runtime is self-hosted under this lab's Pages base path and is fetched only after the first Challenge Run; there is no runtime CDN, remote service, or telemetry. Additional scripts: `npm test` (Vitest known-answer + property tests for the crypto, reading data, and Challenge contract, then the Python kit's tests), `npm run build` (tsc + production build to `dist/`), `npm run preview` (serve the built `dist/` locally), `npm run test:e2e` (functional claims plus the production axe gate), `npm run test:claims`, `npm run test:a11y`, and `npm run test:legacy-e2e`. The downloadable `python/` kit mirrors the browser game with no third-party dependency: `python3 run_game.py solutions/checksum_alternate.py --trials 20` runs the known solution, and `python3 -m unittest discover -s tests -v` checks its fixture, the exact word list, each win rule on its own, the limits, that the kit decides like the page, and that a program cannot reach or change the game from its own process. `npm run test:challenge-mutation` makes 13 deliberate mistakes in the game (each win rule, each limit, the fresh randomness, the parsing rules and what `info` discloses) and checks that a named unit test catches each one.
 
-## Primary Sources
-
-- **Exhibits 1–2 — key and address pipeline; safety boundaries.** Poulami Das, Sebastian Faust and Julian Loss, “A Formal Treatment of Deterministic Wallets,” Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 651–668. [doi:10.1145/3319535.3354236](https://doi.org/10.1145/3319535.3354236)
-- **Exhibits 3–5 — BIP-39 and HD wallet.** Poulami Das, Andreas Erwig, Sebastian Faust, Julian Loss and Siavash Riahi, “The Exact Security of BIP32 Wallets,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1020–1042. [doi:10.1145/3460120.3484807](https://doi.org/10.1145/3460120.3484807)
-- **Exhibit 6 — wallet concepts.** Gus Gutoski and Douglas Stebila, “Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage,” Lecture Notes in Computer Science, 2015, pp. 497–504. [doi:10.1007/978-3-662-47854-7_31](https://doi.org/10.1007/978-3-662-47854-7_31)
-- **Exhibits 3–5 and Challenge.** Jeroen van de Graaf and Renato Schiavinato Lopez, “DuraShare: BIP39-native secret sharing with full manual fallback,” IACR Cryptology ePrint Archive, Report 2026/2300, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/2300)
-- **Exhibit 6 and safety boundaries.** Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174. [doi:10.1007/978-3-319-39555-5_9](https://doi.org/10.1007/978-3-319-39555-5_9)
-
 ## Curve, address and signature references
 
 **secp256k1 is the curve; ECDSA and Schnorr are signature schemes that use it.** The public point is `Q = d·G`. P2PKH and P2WPKH addresses hash and encode its public-key representation; they are not encrypted private keys. P-256 (secp256r1) uses different domain parameters and is not an interchangeable name for Bitcoin's curve. This lab derives P2PKH and P2WPKH addresses, not Taproot addresses or signed transactions.
@@ -87,13 +81,33 @@ No environment variables, no API keys, no servers — everything runs client-sid
 - [BIP 340](https://bips.dev/340/) and [BIP 341](https://bips.dev/341/) — Schnorr signatures and Taproot, a distinct construction from the address pipeline shown here.
 - [Ashutoshkumarsingh: Explaining secp256k1 vs P-256](https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9) (25 January 2026) — secondary comparison. Use the primary specifications for exact parameters; the article's deployment advice predates the December policy changes.
 
+## Primary Sources
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Exhibits 1–2 — key and address pipeline, Safety boundaries.** Poulami Das, Sebastian Faust and Julian Loss, “A Formal Treatment of Deterministic Wallets,” Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 651–668. [doi:10.1145/3319535.3354236](https://doi.org/10.1145/3319535.3354236). Exhibits 1–2 — key and address pipeline: The security model separates deterministic derivation, signing correctness, unlinkability and compromise boundaries. Safety boundaries: The compromise experiments distinguish fresh-address hygiene from protection after secret-key leakage.
+- **Exhibits 3–5 — BIP-39 and HD wallet.** Poulami Das, Andreas Erwig, Sebastian Faust, Julian Loss and Siavash Riahi, “The Exact Security of BIP32 Wallets,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1020–1042. [doi:10.1145/3460120.3484807](https://doi.org/10.1145/3460120.3484807). Exhibits 3–5 — BIP-39 and HD wallet: The normal and hardened derivation analyses delimit what the BIP-32 path walkthrough does and does not establish.
+- **Exhibit 6 — wallet concepts.** Gus Gutoski and Douglas Stebila, “Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage,” Lecture Notes in Computer Science, 2015, pp. 497–504. [doi:10.1007/978-3-662-47854-7_31](https://doi.org/10.1007/978-3-662-47854-7_31). Exhibit 6 — wallet concepts: The non-hardened relation shows how an xpub plus one matching child private key exposes its parent branch.
+- **Exhibits 3–5 — BIP-39 and HD wallet, Challenge.** Jeroen van de Graaf and Renato Schiavinato Lopez, “DuraShare: BIP39-native secret sharing with full manual fallback,” IACR Cryptology ePrint Archive, Report 2026/2300, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/2300). Exhibits 3–5 — BIP-39 and HD wallet: The BIP-39 encoding discussion identifies the permitted entropy/checksum structure and treats the checksum as error detection rather than authentication. Challenge: It describes how BIP-39 turns 128 to 256 random bits into 12 to 24 words, each word standing for its number in a fixed list of 2,048 words.
+- **Exhibit 6 — wallet concepts, Safety boundaries.** Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174. [doi:10.1007/978-3-319-39555-5_9](https://doi.org/10.1007/978-3-319-39555-5_9). Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by `npm run reading:write`; `docs/doi-verification.json` holds one bibliographic record per DOI.
+
 ## Related Demos
 
-- [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — secp256k1 ECDSA signing and nonce-reuse failures, the curve that spends Bitcoin.
-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — SHA-256 Merkle trees and inclusion proofs.
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — the hash families behind addresses and checksums.
-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) — SHA-256, SHA3-256, and BLAKE3 with HMAC.
-- [crypto-lab-curve-lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/) — elliptic-curve fundamentals (Curve25519, P-256, ECDH).
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
+- [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

@@ -9,7 +9,7 @@ const DOIS = [
 
 test('Further reading is visible outside main with pinned matching links', async ({ page }) => {
   await page.goto('.');
-  const section = page.locator('#lecture-reading');
+  const section = page.locator('#further-reading');
   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
   expect(await section.evaluate((node) => node.closest('main') === null)).toBe(true);
   const links = section.locator('a');
@@ -21,12 +21,13 @@ test('Further reading is visible outside main with pinned matching links', async
   }
   await expect(links.nth(3)).toHaveText('Official source (no DOI)');
   await expect(links.nth(3)).toHaveAttribute('href', 'https://eprint.iacr.org/2026/2300');
-  await expect(section.locator('[data-paper-id]')).toHaveCount(5);
+  await expect(section.locator('ul > li')).toHaveCount(5);
 });
 
 test('Further reading remains visible when a Challenge deep link is active', async ({ page }) => {
   await page.goto('./#challenge');
   await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
-  await expect(page.locator('#lecture-reading')).toBeVisible();
-  await expect(page.locator('#lecture-reading .reading-list')).toHaveAttribute('data-component-release', '2026.12.10.1');
+  await expect(page.locator('#further-reading')).toBeVisible();
+  await expect(page.locator('#further-reading ul > li')).toHaveCount(5);
+  await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
 });

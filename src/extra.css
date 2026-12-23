@@ -1097,13 +1097,14 @@ button.bip39-bit--one {
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--ink);}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 
-/* Shared Challenge entry and source-backed reading additions. */
-.challenge-callout {
-  width: min(1180px, calc(100% - 2rem));
-  margin: 1rem auto 0;
+/* Shared Challenge entry. The #app prefix keeps this rule ahead of the Challenge runner's own
+   .challenge-callout rule, which loads later and would move the page. */
+#app .challenge-callout {
+  margin: 1rem 0 0;
+  padding: 0;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   border-radius: var(--radius, 12px);
-  background: color-mix(in srgb, var(--accent) 9%, var(--surface, #101b1b));
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
 }
 .challenge-callout a {
   display: block;
@@ -1117,25 +1118,7 @@ button.bip39-bit--one {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-.challenge-shell { scroll-margin-top: 5rem; }
-.challenge-loading { color: var(--muted, #a7bbb5); }
-.reading-section {
-  width: min(1180px, calc(100% - 2rem));
-  margin: 0 auto 2.5rem;
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--border, #2d4741);
-  border-radius: var(--radius, 12px);
-  background: var(--surface, #101b1b);
-}
-.reading-list { margin: 1rem 0 0; padding-left: 1.4rem; }
-.reading-list li + li { margin-top: 1.1rem; }
-.reading-refs { display: block; color: var(--accent); font-weight: 750; }
-.reading-why { margin: .35rem 0 0; color: var(--muted, #a7bbb5); }
-.reading-section a { color: var(--accent); overflow-wrap: anywhere; }
-@media (max-width: 560px) {
-  .challenge-callout,
-  .reading-section { width: min(100% - 1rem, 1180px); }
-}
+.challenge-loading { color: var(--ink-soft); }
 
 /* Challenge panel: code in the worked solution and the game record takes the panel's size, without chips,
    and no code font joins -> or == into one sign that a beginner cannot type. */

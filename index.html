@@ -135,7 +135,46 @@
   })();
 </script>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- One content column: the lab (hero, strip and <main>, drawn into #app), then the end of the page. -->
+    <div class="page-column">
     <div id="app"></div>
+
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Exhibits 1–2 — key and address pipeline, Safety boundaries.</strong> Poulami Das, Sebastian Faust and Julian Loss, “A Formal Treatment of Deterministic Wallets,” Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 651–668. <a href="https://doi.org/10.1145/3319535.3354236" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3354236</a>. Exhibits 1–2 — key and address pipeline: The security model separates deterministic derivation, signing correctness, unlinkability and compromise boundaries. Safety boundaries: The compromise experiments distinguish fresh-address hygiene from protection after secret-key leakage.</li>
+      <li><strong>Exhibits 3–5 — BIP-39 and HD wallet.</strong> Poulami Das, Andreas Erwig, Sebastian Faust, Julian Loss and Siavash Riahi, “The Exact Security of BIP32 Wallets,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1020–1042. <a href="https://doi.org/10.1145/3460120.3484807" target="_blank" rel="noopener noreferrer">doi:10.1145/3460120.3484807</a>. Exhibits 3–5 — BIP-39 and HD wallet: The normal and hardened derivation analyses delimit what the BIP-32 path walkthrough does and does not establish.</li>
+      <li><strong>Exhibit 6 — wallet concepts.</strong> Gus Gutoski and Douglas Stebila, “Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage,” Lecture Notes in Computer Science, 2015, pp. 497–504. <a href="https://doi.org/10.1007/978-3-662-47854-7_31" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-47854-7_31</a>. Exhibit 6 — wallet concepts: The non-hardened relation shows how an xpub plus one matching child private key exposes its parent branch.</li>
+      <li><strong>Exhibits 3–5 — BIP-39 and HD wallet, Challenge.</strong> Jeroen van de Graaf and Renato Schiavinato Lopez, “DuraShare: BIP39-native secret sharing with full manual fallback,” IACR Cryptology ePrint Archive, Report 2026/2300, 2026. <a href="https://eprint.iacr.org/2026/2300" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibits 3–5 — BIP-39 and HD wallet: The BIP-39 encoding discussion identifies the permitted entropy/checksum structure and treats the checksum as error detection rather than authentication. Challenge: It describes how BIP-39 turns 128 to 256 random bits into 12 to 24 words, each word standing for its number in a fixed list of 2,048 words.</li>
+      <li><strong>Exhibit 6 — wallet concepts, Safety boundaries.</strong> Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174. <a href="https://doi.org/10.1007/978-3-319-39555-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-39555-5_9</a>. Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/">ECDSA Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">Hash Zoo</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/">Babel Hash</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/">Curve Lens</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+    <footer class="scripture-footer">
+      <p class="footer-links">Sources: <a href="https://www.secg.org/sec2-v2.pdf">SEC 2 v2.0 §2.4 (curve parameters)</a> · <a href="https://bips.dev/340/">BIP 340 (Schnorr)</a> · <a href="https://bips.dev/341/">BIP 341 (Taproot)</a>. Secondary reading: <a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9">Ashutoshkumarsingh, Explaining secp256k1 vs P-256 (25 January 2026)</a>; its deployment advice predates the December policy changes.</p>
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

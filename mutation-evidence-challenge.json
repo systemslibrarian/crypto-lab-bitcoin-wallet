@@ -1,90 +1,90 @@
 {
-  "recordedAt": "2026-12-23T15:45:44.736Z",
+  "recordedAt": "2026-12-23T18:55:15.953Z",
   "tier": "B",
   "baselinePassed": true,
-  "baselineArtifactSha256": "669a633adcb945144ef73af4d64bec7028ceebc90a77e4072f6407f4e06535fa",
+  "baselineArtifactSha256": "2219ce4173080a5ec56a6bc1f6396afb9618fe5ce69d42b6b9e8cb9e847930df",
   "sourceSha256": "9658d8c346f27c36823636cd0020984fe7d36f0e68f41fa593da6d60ce52abca",
   "mutations": [
     {
       "name": "Build win/lose condition inverted",
       "owner": "accepts the independent known alternative and rejects original or changed-prefix phrases",
-      "mutantArtifactSha256": "7a6365b65a87d05407c80e826a049679aacbcd3e790ddb3a54c04cfae56a5c99",
+      "mutantArtifactSha256": "95bf8ef2dd14dbd5b3e7c1e5fb9f9657d5a0b944b514007e8aff81f11e79d771",
       "killed": true
     },
     {
       "name": "checksum rule dropped",
       "owner": "judges each win rule on its own",
-      "mutantArtifactSha256": "c2d620beb7e52d037de0f9b6492c6e7c918840128a6ebf1b82c9a686e1bd5d6f",
+      "mutantArtifactSha256": "49e33317caa2cc38c0bf16f113674e766755a8fb02f6cc3c9510354b10158766",
       "killed": true
     },
     {
       "name": "first-eleven rule dropped",
       "owner": "judges each win rule on its own",
-      "mutantArtifactSha256": "7c95ad5a2268bf14ba4d6308070c6938315a071b9746ab71f0ac67fe72a8b0cf",
+      "mutantArtifactSha256": "34a7fd0da51c3d4bca4bb485101246ec2f420d0190c64e8860f6fb498c36acb1",
       "killed": true
     },
     {
       "name": "different-last-word rule dropped",
       "owner": "judges each win rule on its own",
-      "mutantArtifactSha256": "66721a592987e80356a16c475d9f2967fec569a8b424920df5b365499483dcf5",
+      "mutantArtifactSha256": "ea1978aee3afa2f66aa153661b1e067a654f27023219f60ac3a3c88eaf5c682f",
       "killed": true
     },
     {
       "name": "word count not exactly twelve",
       "owner": "judges each win rule on its own",
-      "mutantArtifactSha256": "29e4a04161e383f8be7051510a441af35e037b36e88e1278c852643703fc31c5",
+      "mutantArtifactSha256": "ac4a6a803a479a7dbd4922a1cd1e577f88c96fa371da75b7310dceea5415a14c",
       "killed": true
     },
     {
       "name": "checksum failure explained as a same last word",
       "owner": "judges each win rule on its own",
-      "mutantArtifactSha256": "23ddd3edf44ece68f01be0286c8c2f47918e7cd4b94f7dd02118a52e21f690b6",
+      "mutantArtifactSha256": "f174de71db262520e146416e3ad54f85a6f06386b3e3fced242282e310b79338",
       "killed": true
     },
     {
       "name": "byte-order mark stripped before judging",
       "owner": "keeps a byte-order mark and other odd text out of a phrase",
-      "mutantArtifactSha256": "c6464125c8622123af37a89329ca7c985adb7c15f80765c6c0356f2da1eb185f",
+      "mutantArtifactSha256": "731db576e0cab0252cbf0aba38855d7ff054d86d3e370152d2bee86c743a5f6b",
       "killed": true
     },
     {
       "name": "fixed entropy instead of fresh randomness",
       "owner": "draws a fresh phrase for every game",
-      "mutantArtifactSha256": "6035e585fffd73ccb4c61b29ec95392046768c4939f50738e9665abd7ac2c81e",
+      "mutantArtifactSha256": "dd0c1a11fcc8c37d5273e0d68fbee232e2e6f92d5f0997ebc734fc64f8ab972b",
       "killed": true
     },
     {
       "name": "info(None) allowed twice",
       "owner": "exposes the published fixture and exact official wordlist once",
-      "mutantArtifactSha256": "e5a7e881520080afbcf43bf9537909ad0db8b571a5368fc5975affd390715a19",
+      "mutantArtifactSha256": "2912d5085bda3016ce6a26f988ea08a002de998614ccc234303941b9c3ae0791",
       "killed": true
     },
     {
       "name": "info discloses a shortened wordlist",
       "owner": "exposes the published fixture and exact official wordlist once",
-      "mutantArtifactSha256": "344e701d779bc9c24585b70453b5d89976652703358fd098fc6e52c0102839a4",
+      "mutantArtifactSha256": "c19bba004bcfe6062bf4e59407ad49ffc04d9ca25aedb53872d290a055443ab2",
       "killed": true
     },
     {
       "name": "info argument not checked",
       "owner": "fails closed on the wrong type, length, encoding or public-call argument",
-      "mutantArtifactSha256": "39139f71d4d6d0523f261dc1f05f55d2162396f2fa3860c981c68c7d5a255533",
+      "mutantArtifactSha256": "9f8d1e4f70f1d2e97dd0075e4d43d7db4d38c394ed18f95b413ba1d5a9d90693",
       "killed": true
     },
     {
       "name": "answer of 257 bytes accepted",
       "owner": "fails closed on the wrong type, length, encoding or public-call argument",
-      "mutantArtifactSha256": "403b3e01e6f5ee5a46942df54ab84ed540d79d70a4a2dc2e4abbdbdb010e1ed0",
+      "mutantArtifactSha256": "c01df82f3fa85cf589fb1129e813b693e0c9defffe46b5873a1bb653bfc66557",
       "killed": true
     },
     {
       "name": "invalid UTF-8 accepted",
       "owner": "fails closed on the wrong type, length, encoding or public-call argument",
-      "mutantArtifactSha256": "94ae26b36a4a1fe2da12be63d681b6efdf248cf53e56779a6a3f04e6955ceaf8",
+      "mutantArtifactSha256": "f6f767df447e2b404e7f72aec901456f8ee8822d6595e69ae7ae182e5864925d",
       "killed": true
     }
   ],
   "allKilled": true,
   "restored": true,
-  "restoredArtifactSha256": "669a633adcb945144ef73af4d64bec7028ceebc90a77e4072f6407f4e06535fa"
+  "restoredArtifactSha256": "2219ce4173080a5ec56a6bc1f6396afb9618fe5ce69d42b6b9e8cb9e847930df"
 }

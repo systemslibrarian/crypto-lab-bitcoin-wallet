@@ -1,7 +1,7 @@
 import './style.css';
 import './extra.css';
 import { mountApp } from './ui';
-import { readingSectionMarkup } from './reading';
+import { EXHIBITS, exhibitStripMarkup, trackExhibitStrip } from './strip';
 import {
   deriveAddress,
   mnemonicToSeed,
@@ -102,19 +102,18 @@ function installLearningAdditions(root: HTMLDivElement): void {
   callout.innerHTML = '<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>';
   hero.insertAdjacentElement('afterend', callout);
 
+  const strip = document.createElement('nav');
+  strip.className = 'exhibit-strip';
+  strip.setAttribute('aria-label', 'Exhibits');
+  strip.innerHTML = exhibitStripMarkup();
+  callout.insertAdjacentElement('afterend', strip);
+
   const challenge = document.createElement('section');
   challenge.id = 'challenge';
   challenge.className = 'lab-section challenge-shell';
   challenge.setAttribute('aria-label', 'Challenge');
   challenge.innerHTML = '<p class="challenge-loading">Open this section to load the Python Challenge.</p>';
   main.append(challenge);
-
-  const reading = document.createElement('section');
-  reading.id = 'lecture-reading';
-  reading.className = 'lab-section reading-section';
-  reading.setAttribute('aria-labelledby', 'lecture-reading-title');
-  reading.innerHTML = readingSectionMarkup();
-  main.insertAdjacentElement('afterend', reading);
 
   let mounting: Promise<void> | undefined;
   const mountChallenge = (): Promise<void> => {
@@ -138,7 +137,14 @@ function installLearningAdditions(root: HTMLDivElement): void {
   };
   window.addEventListener('hashchange', route);
   callout.addEventListener('click', () => void mountChallenge());
+  strip
+    .querySelector('.exhibit-strip-item[href="#challenge"]')
+    ?.addEventListener('click', () => void mountChallenge());
   route();
+  // The exhibits are drawn after the page loads, so a shared link to one of them cannot land on it
+  // by itself. route() does the same for the Challenge once its panel is mounted.
+  const linked = EXHIBITS.find(({ id }) => id !== 'challenge' && location.hash === `#${id}`);
+  if (linked) document.getElementById(linked.id)?.scrollIntoView({ block: 'start' });
 
   const observer = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) {
@@ -156,6 +162,7 @@ function boot(): void {
   }
   mountApp(root);
   installLearningAdditions(root);
+  trackExhibitStrip();
   wireThemeToggle();
   selfTest();
   document.documentElement.dataset.appReady = 'true';

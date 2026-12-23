@@ -223,7 +223,3 @@ export const PATH_STEPS: PathStep[] = [
 // 2.6e-4, about 2^-12 — one phrase in roughly 3,900.
 export const NO_UNDETECTED_CHANGE_NOTE =
   'No single-bit change to this phrase slips past the checksum — that happens for about 1 phrase in 3,900 (probability about 2^-12). Generate another and try again.';
-
-export const SCRIPTURE_TEXT =
-  '"So whether you eat or drink or whatever you do, do it all for the glory of God."';
-export const SCRIPTURE_CITATION = '1 Corinthians 10:31';

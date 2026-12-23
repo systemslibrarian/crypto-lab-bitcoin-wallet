@@ -23,8 +23,6 @@ import {
   PATH_STEPS,
   PURPOSE_PATHS,
   DEFAULT_DERIVATION_PATH,
-  SCRIPTURE_TEXT,
-  SCRIPTURE_CITATION,
   NO_UNDETECTED_CHANGE_NOTE,
 } from './data';
 import { encodeQR, renderQRSVG } from './qr';
@@ -237,8 +235,15 @@ function renderHero(): HTMLElement {
   );
   heroStd.append(main, why);
   hero.append(heroStd);
+  return hero;
+}
 
-  hero.append(
+// =====================================================================
+// What this page is, and is not, for — opens <main>, before the exhibits
+// =====================================================================
+function renderLabNote(): HTMLElement {
+  const note = el('div', { class: 'lab-note' });
+  note.append(
     el('div', { class: 'hero-metric-row' }, [
       el('span', {
         class: 'hero-metric',
@@ -255,15 +260,15 @@ function renderHero(): HTMLElement {
         "Honest answer: for learning, yes — for real funds, no. The cryptography is real, but a browser tab is not a secure place to generate or hold value. Never paste a seed phrase that controls real Bitcoin into any web page — including this one. Use a hardware wallet or audited wallet software for anything you can't afford to lose.",
     }),
   );
-  hero.append(details);
-  return hero;
+  note.append(details);
+  return note;
 }
 
 // =====================================================================
 // Key → Address
 // =====================================================================
 function renderKeyToAddress(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'key-h2' });
+  const section = el('section', { id: 'key-address', class: 'lab-section', 'aria-labelledby': 'key-h2' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'key-h2', text: 'Key → Address' }),
@@ -298,7 +303,7 @@ function renderKeyToAddress(): HTMLElement {
   // SHA-256 → RIPEMD-160 → HASH160, then split into the two encoders so the
   // learner SEES both address types commit to the same 20-byte fingerprint.
   const flow: ByteFlow = byteFlowDiagram();
-  const flowCard = el('div', { class: 'panel-card byteflow-card' });
+  const flowCard = el('div', { id: 'byte-flow', class: 'panel-card byteflow-card' });
   flowCard.append(
     el('h3', { class: 'card-title', text: 'Watch the bytes flow' }),
     el('p', {
@@ -661,7 +666,7 @@ function renderAddressList(getSeed: () => Uint8Array | null, basePath: string): 
 // Seed phrase → wallet
 // =====================================================================
 function renderSeedSection(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'seed-h2' });
+  const section = el('section', { id: 'seed-wallet', class: 'lab-section', 'aria-labelledby': 'seed-h2' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'seed-h2', text: 'Seed phrase → HD wallet' }),
@@ -690,7 +695,7 @@ function renderSeedSection(): HTMLElement {
 
   // Derivation-tree visual (Item 8)
   section.append(
-    el('div', { class: 'panel-card tree-card' }, [
+    el('div', { id: 'path-breakdown', class: 'panel-card tree-card' }, [
       el('h3', { class: 'card-title', text: 'BIP-44 path breakdown' }),
       el('p', {
         class: 'tree-help',
@@ -736,7 +741,7 @@ function renderSeedSection(): HTMLElement {
   // BIP-39 encoder strip (HIGH item): 132 bit-cells → twelve 11-bit bands →
   // words + checksum. Flip a bit to watch a word and the checksum change.
   const strip: Bip39Strip = bip39Strip(WORDLIST);
-  const stripCard = el('div', { class: 'panel-card bip39strip-card' });
+  const stripCard = el('div', { id: 'bits-to-words', class: 'panel-card bip39strip-card' });
   const stripHead = el('div', { class: 'bip39strip-head' });
   stripHead.append(el('h3', { class: 'card-title', text: 'Bits → words: the BIP-39 encoder' }));
   const mangleBtn = el('button', {
@@ -1173,7 +1178,7 @@ function renderKatPanel(): HTMLElement {
 // Understand it
 // =====================================================================
 function renderConcepts(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'concepts-h2' });
+  const section = el('section', { id: 'concepts', class: 'lab-section', 'aria-labelledby': 'concepts-h2' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'concepts-h2', text: 'Understand it' }),
@@ -1256,7 +1261,7 @@ function renderConcepts(): HTMLElement {
 // Stay safe
 // =====================================================================
 function renderSafety(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'safety-h2' });
+  const section = el('section', { id: 'safety', class: 'lab-section', 'aria-labelledby': 'safety-h2' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'safety-h2', text: 'Stay safe' }),
@@ -1278,46 +1283,19 @@ function renderSafety(): HTMLElement {
 }
 
 // =====================================================================
-// Footer
-// =====================================================================
-function renderFooter(): HTMLElement {
-  const footer = el('footer', {
-    class: 'scripture-footer',
-    role: 'contentinfo',
-    'aria-label': 'Scripture',
-  });
-  footer.append(
-    el('p', {
-      class: 'footer-links',
-      html:
-        'Sources: <a href="https://www.secg.org/sec2-v2.pdf">SEC 2 v2.0 §2.4 (curve parameters)</a> · ' +
-        '<a href="https://bips.dev/340/">BIP 340 (Schnorr)</a> · <a href="https://bips.dev/341/">BIP 341 (Taproot)</a>. ' +
-        'Secondary reading: <a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9">Ashutoshkumarsingh, Explaining secp256k1 vs P-256 (25 January 2026)</a>; its deployment advice predates the December policy changes.',
-    }),
-    el('p', {
-      class: 'footer-links',
-      html:
-        'Related demos: ' +
-        '<a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/" target="_blank" rel="noopener noreferrer">secp256k1 ECDSA signing and nonce-reuse failures, the curve that spends Bitcoin</a> · ' +
-        '<a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/" target="_blank" rel="noopener noreferrer">SHA-256 Merkle trees and inclusion proofs</a> · ' +
-        '<a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/" target="_blank" rel="noopener noreferrer">the hash families behind addresses and checksums</a> · ' +
-        '<a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/" target="_blank" rel="noopener noreferrer">SHA-256, SHA3-256, and BLAKE3 with HMAC</a> · ' +
-        '<a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/" target="_blank" rel="noopener noreferrer">elliptic-curve fundamentals (Curve25519, P-256, ECDH)</a>',
-    }),
-    el('p', { text: SCRIPTURE_TEXT }),
-    el('cite', { text: `— ${SCRIPTURE_CITATION}` }),
-  );
-  return footer;
-}
-
-// =====================================================================
 // mountApp
 // =====================================================================
 export function mountApp(root: HTMLDivElement): void {
   root.replaceChildren();
   root.append(renderHero());
   const main = el('main', { id: 'main-content', role: 'main', tabindex: '-1' });
-  main.append(renderKeyToAddress(), renderSeedSection(), renderConcepts(), renderSafety());
+  main.append(
+    renderLabNote(),
+    renderKeyToAddress(),
+    renderSeedSection(),
+    renderConcepts(),
+    renderSafety(),
+  );
   root.append(main);
 
   // Shared announcer for all aria-live messages issued via announce().
@@ -1328,8 +1306,6 @@ export function mountApp(root: HTMLDivElement): void {
     'aria-atomic': 'true',
   });
   root.append(announceTarget);
-
-  root.append(renderFooter());
 }
 
 export { hexToBytes };

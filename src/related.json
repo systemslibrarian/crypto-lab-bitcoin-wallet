@@ -1,0 +1,7 @@
+[
+  { "id": "ecdsa-forge", "title": "ECDSA Forge" },
+  { "id": "merkle-vault", "title": "Merkle Vault" },
+  { "id": "hash-zoo", "title": "Hash Zoo" },
+  { "id": "babel-hash", "title": "Babel Hash" },
+  { "id": "curve-lens", "title": "Curve Lens" }
+]

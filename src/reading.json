@@ -1,0 +1,45 @@
+[
+  {
+    "label": "Exhibits 1–2 — key and address pipeline, Safety boundaries",
+    "citation": "Poulami Das, Sebastian Faust and Julian Loss, “A Formal Treatment of Deterministic Wallets,” Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 651–668.",
+    "doi": "10.1145/3319535.3354236",
+    "catalogId": "EP2019-0698",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibits 1–2 — key and address pipeline: The security model separates deterministic derivation, signing correctness, unlinkability and compromise boundaries. Safety boundaries: The compromise experiments distinguish fresh-address hygiene from protection after secret-key leakage."
+  },
+  {
+    "label": "Exhibits 3–5 — BIP-39 and HD wallet",
+    "citation": "Poulami Das, Andreas Erwig, Sebastian Faust, Julian Loss and Siavash Riahi, “The Exact Security of BIP32 Wallets,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1020–1042.",
+    "doi": "10.1145/3460120.3484807",
+    "catalogId": "EP2021-1287",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibits 3–5 — BIP-39 and HD wallet: The normal and hardened derivation analyses delimit what the BIP-32 path walkthrough does and does not establish."
+  },
+  {
+    "label": "Exhibit 6 — wallet concepts",
+    "citation": "Gus Gutoski and Douglas Stebila, “Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage,” Lecture Notes in Computer Science, 2015, pp. 497–504.",
+    "doi": "10.1007/978-3-662-47854-7_31",
+    "catalogId": "EP2014-0998",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 6 — wallet concepts: The non-hardened relation shows how an xpub plus one matching child private key exposes its parent branch."
+  },
+  {
+    "label": "Exhibits 3–5 — BIP-39 and HD wallet, Challenge",
+    "citation": "Jeroen van de Graaf and Renato Schiavinato Lopez, “DuraShare: BIP39-native secret sharing with full manual fallback,” IACR Cryptology ePrint Archive, Report 2026/2300, 2026.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2026/2300",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "The ePrint report has no DOI.",
+    "catalogId": "CL2611",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibits 3–5 — BIP-39 and HD wallet: The BIP-39 encoding discussion identifies the permitted entropy/checksum structure and treats the checksum as error detection rather than authentication. Challenge: It describes how BIP-39 turns 128 to 256 random bits into 12 to 24 words, each word standing for its number in a fixed list of 2,048 words."
+  },
+  {
+    "label": "Exhibit 6 — wallet concepts, Safety boundaries",
+    "citation": "Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174.",
+    "doi": "10.1007/978-3-319-39555-5_9",
+    "catalogId": "CL4252",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum."
+  }
+]

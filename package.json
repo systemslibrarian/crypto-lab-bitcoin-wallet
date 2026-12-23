@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "test": "npm run test:unit && npm run test:python",
     "test:unit": "vitest run",
@@ -14,7 +14,9 @@
     "test:claims": "playwright test e2e/claims.spec.ts",
     "test:a11y": "playwright test e2e/a11y.spec.ts",
     "test:legacy-e2e": "node tests/browser-e2e.mjs",
-    "test:challenge-mutation": "node scripts/check-challenge-mutation.mjs"
+    "test:challenge-mutation": "node scripts/check-challenge-mutation.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
     "@noble/hashes": "^2.5.0",
