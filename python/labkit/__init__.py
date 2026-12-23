@@ -1,5 +1,1 @@
-"""Helpers shared by the browser runner and native kit."""
-
-from .helpers import blocks, bytes, complement, concat, equal, hex, xor
-
-__all__ = ["hex", "bytes", "xor", "blocks", "concat", "equal", "complement"]
+"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""

@@ -1,7 +1,12 @@
 {
+  "source": "BIP-39 (github.com/bitcoin/bips, bip-0039.mediawiki, section 'Generating the mnemonic') and the official English word list bip-0039/english.txt; the three valid phrases are official test vectors from trezor/python-mnemonic vectors.json (entropy 00 x 16, 7f x 16 and 00 x 24).",
+  "computed_with": "Python hashlib.sha256 over the official english.txt, in a short script independent of this lab and its kit: the first 4 bits of SHA-256(entropy) are the checksum, and each 11-bit group is one word.",
   "entropy_hex": "00000000000000000000000000000000",
   "original_phrase": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
   "first_alternative": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon actual",
   "valid_alternative_count": 127,
-  "random_different_baseline": "127/2047"
+  "random_different_baseline": "127/2047",
+  "bad_checksum_phrase": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ability",
+  "valid_phrase_other_prefix": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+  "valid_eighteen_word_phrase": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon agent"
 }

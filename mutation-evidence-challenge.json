@@ -1,15 +1,90 @@
 {
-  "recordedAt": "2026-12-13T08:02:47.668Z",
+  "recordedAt": "2026-12-23T12:50:02.871Z",
   "tier": "B",
   "baselinePassed": true,
-  "baselineArtifactSha256": "416fec97db783ec22dabce65a5a494f085a8099bcee44e065a1b5537c16d35a9",
-  "sourceSha256": "a1826413bf8c6bf10690a5ca8ad6df55d89500af833dc5a56e79b49391f129e6",
-  "mutation": {
-    "name": "Build win/lose condition inverted",
-    "owner": "accepts the independent known alternative and rejects original or changed-prefix phrases",
-    "mutantArtifactSha256": "d102f0124e328403a54a74d68aaa5066441c6ffb97350cd6f31e714dfa288362",
-    "killed": true
-  },
+  "baselineArtifactSha256": "e4db908e3b5faae5728de15073918bb002cf53414ff74abfe992d4a582a98981",
+  "sourceSha256": "9658d8c346f27c36823636cd0020984fe7d36f0e68f41fa593da6d60ce52abca",
+  "mutations": [
+    {
+      "name": "Build win/lose condition inverted",
+      "owner": "accepts the independent known alternative and rejects original or changed-prefix phrases",
+      "mutantArtifactSha256": "0d0a76a9e549d6e38ed187979f6dfb093a72b45cc74df47d4287dcb567323614",
+      "killed": true
+    },
+    {
+      "name": "checksum rule dropped",
+      "owner": "judges each win rule on its own",
+      "mutantArtifactSha256": "d2098be0c2b4085d07b20e289b2befec8b7c70b4273d8253014408dad7204b16",
+      "killed": true
+    },
+    {
+      "name": "first-eleven rule dropped",
+      "owner": "judges each win rule on its own",
+      "mutantArtifactSha256": "ebd4555958a2c58eef96c00f2406c2681161313ebd9c67b724377d9dcb0e20f9",
+      "killed": true
+    },
+    {
+      "name": "different-last-word rule dropped",
+      "owner": "judges each win rule on its own",
+      "mutantArtifactSha256": "2bd13e8400f427d2ecaecf95295305bb326eb976facce90f86a5566880b59544",
+      "killed": true
+    },
+    {
+      "name": "word count not exactly twelve",
+      "owner": "judges each win rule on its own",
+      "mutantArtifactSha256": "eaa8a7e3f6324b53cd007b77573e2667c200e101894a1849bfe4064283e597fe",
+      "killed": true
+    },
+    {
+      "name": "checksum failure explained as a same last word",
+      "owner": "judges each win rule on its own",
+      "mutantArtifactSha256": "af00e743d719d5ede3fa0c907346ed238feb62d7b53d4e1d21248b1c8b73d5fe",
+      "killed": true
+    },
+    {
+      "name": "byte-order mark stripped before judging",
+      "owner": "keeps a byte-order mark and other odd text out of a phrase",
+      "mutantArtifactSha256": "ed412b84c224c29c8dc9ac41f1de91bb08e9611a9ee3da448104c58196f9087d",
+      "killed": true
+    },
+    {
+      "name": "fixed entropy instead of fresh randomness",
+      "owner": "draws a fresh phrase for every game",
+      "mutantArtifactSha256": "9fb9ccafe895650ea53d1ca17cc6614191946fddcb976489744c04cc3f61f34e",
+      "killed": true
+    },
+    {
+      "name": "info(None) allowed twice",
+      "owner": "exposes the published fixture and exact official wordlist once",
+      "mutantArtifactSha256": "d39328b5bde0e9e3e7aac3e9ba7382125d04d81afd83524dc3563e691709931d",
+      "killed": true
+    },
+    {
+      "name": "info discloses a shortened wordlist",
+      "owner": "exposes the published fixture and exact official wordlist once",
+      "mutantArtifactSha256": "be3d18a73fb4cf5d698d2ffbe6a0efbe4319c3ec890dc52b2aeb8b267e44053d",
+      "killed": true
+    },
+    {
+      "name": "info argument not checked",
+      "owner": "fails closed on the wrong type, length, encoding or public-call argument",
+      "mutantArtifactSha256": "42e6f37436f56459f7974a9a7629c6da12ea3458992bacb282b6c8410dba89b9",
+      "killed": true
+    },
+    {
+      "name": "answer of 257 bytes accepted",
+      "owner": "fails closed on the wrong type, length, encoding or public-call argument",
+      "mutantArtifactSha256": "07e4a47a4c4044846c5c27e956c8eabb65aec8e8fee0f463fb9ca9c7d6249de4",
+      "killed": true
+    },
+    {
+      "name": "invalid UTF-8 accepted",
+      "owner": "fails closed on the wrong type, length, encoding or public-call argument",
+      "mutantArtifactSha256": "3b536486fc8604c3b59b0111910ae33413ecd24941d1389c8851fdba1b1468c9",
+      "killed": true
+    }
+  ],
+  "allKilled": true,
   "restored": true,
-  "restoredArtifactSha256": "416fec97db783ec22dabce65a5a494f085a8099bcee44e065a1b5537c16d35a9"
+  "restoredArtifactSha256": "e4db908e3b5faae5728de15073918bb002cf53414ff74abfe992d4a582a98981"
 }

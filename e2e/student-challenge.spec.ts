@@ -52,11 +52,23 @@ test.describe('Python Challenge', () => {
   test('worked enumeration wins every fresh phrase while the unchanged starter loses', async ({ page }) => {
     await enter(page);
     expect(await runBatch(page)).toBe(0);
-    await expect(page.locator('#student-trial')).toContainText('final word must differ', { ignoreCase: true });
+    await expect(page.locator('#student-trial')).toContainText('The last word must be different');
     await loadWorked(page);
     expect(await runBatch(page)).toBe(10);
     await expect(page.locator('#student-trial')).toContainText('Checksum-valid substitution found');
-    await expect(page.locator('#student-stat-explanation')).toContainText('Each trial samples fresh 128-bit entropy');
+    await expect(page.locator('#student-stat-explanation')).toContainText('Each game uses a new random phrase');
+  });
+
+  test('the worked solution without its checksum test does not win every game', async ({ page }) => {
+    await enter(page);
+    await loadWorked(page);
+    const worked = await page.locator('#student-code').inputValue();
+    const control = worked.replace('if _valid(changed, wordlist):', 'if True:');
+    expect(control).not.toBe(worked);
+    await page.locator('#student-code').fill(control);
+    // The first other word passes the checksum in about 1 game in 16, so 10 wins out of 10 has
+    // probability near 16^-10: this control must lose at least one game.
+    expect(await runBatch(page)).toBeLessThan(10);
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {
@@ -86,6 +98,9 @@ test.describe('Python Challenge', () => {
     for (const [source, message] of [
       ['def build_input() -> bytes:\n    return "not bytes"\n', 'must return bytes'],
       ["def build_input() -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
+      ['def build_input() -> bytes:\n    oracle.info(None)\n    oracle.info(None)\n    return b"x"\n', 'oracle.info(None) may be called only once in each game.'],
+      ['def build_input() -> bytes:\n    try:\n        oracle.info()\n    except Exception:\n        pass\n    return b"x"\n', 'Call oracle.info(None), with None as its only argument.'],
+      ['def build_input() -> bytes:\n    return b"a" * 257\n', 'build_input() must return 1 to 256 bytes, but it returned 257.'],
     ] as const) {
       await page.locator('#student-code').fill(source);
       await page.locator('#student-run').click();

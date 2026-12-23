@@ -1,14 +1,53 @@
-"""Native mirror of Bitcoin Wallet's BIP-39 final-word Build game."""
+"""The Bitcoin Wallet Challenge game, written again in plain Python for your own computer.
+
+It follows the page: one call to info(None), the same checks of the answer in the same
+order, and the same messages. run_game.py gives your program only the info method.
+"""
 
 import hashlib
 import secrets
 from pathlib import Path
 
+EXERCISES = ("bip39-final-word-build",)
 BIP39_WORDLIST_SHA256 = "187db04a869dd9bc7be80d21a86497d692c0db6abd3aa8cb6be5d618ff757fae"
+MIN_ANSWER_BYTES = 1
+MAX_ANSWER_BYTES = 256
+
+# Every text that you can see. The page uses the same words.
+INFO_ARGUMENT = "Call oracle.info(None), with None as its only argument."
+INFO_ONCE = "oracle.info(None) may be called only once in each game."
+NOT_BYTES = 'build_input() must return bytes, for example phrase.encode("utf-8").'
+NOT_UTF8 = "build_input() must return valid UTF-8 text."
+WON_TITLE = "Checksum-valid substitution found"
+LOST_TITLE = "Phrase not accepted"
+WON = "The first eleven words are unchanged, the last word is different, and the BIP-39 checksum accepts the new phrase."
+TWELVE_WORDS = "Return exactly twelve words from the BIP-39 English word list, with one space between words and nothing else."
+FIRST_ELEVEN = "The first eleven words must be the words of this game's phrase, in the same order."
+DIFFERENT_LAST = "The last word must be different from the last word of this game's phrase."
+CHECKSUM = "The BIP-39 checksum rejects the new phrase: its last word does not fit the first eleven."
+
+
+def length_message(sent):
+    return f"build_input() must return 1 to 256 bytes, but it returned {sent}."
 
 
 class GameError(Exception):
     pass
+
+
+class Result:
+    """The result of one game: won, title, detail, and the four checks in record."""
+
+    __slots__ = ("won", "title", "detail", "record")
+
+    def __init__(self, won, title, detail, record):
+        self.won, self.title, self.detail, self.record = won, title, detail, record
+
+    def __bool__(self):
+        raise TypeError("use result.won")
+
+    def __repr__(self):
+        return f"Result(won={self.won!r}, title={self.title!r})"
 
 
 def _load_wordlist():
@@ -61,6 +100,34 @@ def validate_mnemonic(phrase):
     return supplied == expected
 
 
+def judge_phrase(candidate, original_phrase):
+    """The four checks of one answer, each on its own, in the page's order."""
+    original = original_phrase.split(" ")
+    words = candidate.split(" ")
+    twelve_words = len(words) == 12 and all(word in WORDLIST for word in words)
+    first_eleven_match = twelve_words and words[:11] == original[:11]
+    different_final_word = twelve_words and words[11] != original[11]
+    checksum_valid = twelve_words and validate_mnemonic(candidate)
+    won = first_eleven_match and different_final_word and checksum_valid
+    if won:
+        detail = WON
+    elif not twelve_words:
+        detail = TWELVE_WORDS
+    elif not first_eleven_match:
+        detail = FIRST_ELEVEN
+    elif not different_final_word:
+        detail = DIFFERENT_LAST
+    else:
+        detail = CHECKSUM
+    record = {
+        "twelve_words": twelve_words,
+        "first_eleven_match": first_eleven_match,
+        "different_final_word": different_final_word,
+        "checksum_valid": checksum_valid,
+    }
+    return Result(won, WON_TITLE if won else LOST_TITLE, detail, record)
+
+
 class BuildGame:
     def __init__(self, entropy=None):
         if entropy is None:
@@ -76,42 +143,40 @@ class BuildGame:
         if self._failure is not None:
             raise self._failure
         if self._closed:
-            raise GameError("this game has ended")
+            raise GameError("This game has ended. Start a fresh game.")
 
     def _fail(self, message):
         self._failure = GameError(message)
         raise self._failure
 
-    def info(self, argument):
+    def info(self, *arguments):
+        """Return {"original_phrase": twelve words in one text, "wordlist": the 2,048 words}."""
         self._check()
+        # As on the page: one argument arrives as itself, none or several as a list.
+        argument = arguments[0] if len(arguments) == 1 else list(arguments)
         if argument is not None:
-            self._fail("call info(None)")
+            self._fail(INFO_ARGUMENT)
         self._calls += 1
         if self._calls > 1:
-            self._fail("info may be called once")
+            self._fail(INFO_ONCE)
         return {"original_phrase": self._original, "wordlist": list(WORDLIST)}
 
     def finish(self, answer):
         self._check()
         if type(answer) is not bytes:
-            self._fail("build_input() must return bytes containing UTF-8 text")
-        if not 1 <= len(answer) <= 256:
-            self._fail("build_input() must return between 1 and 256 bytes")
+            self._fail(NOT_BYTES)
+        if not MIN_ANSWER_BYTES <= len(answer) <= MAX_ANSWER_BYTES:
+            self._fail(length_message(len(answer)))
         try:
+            # Plain UTF-8: a byte-order mark stays in the text, as on the page.
             candidate = answer.decode("utf-8", errors="strict")
         except UnicodeDecodeError:
-            self._fail("build_input() must contain valid UTF-8 text")
-        words = candidate.split(" ")
-        original = self._original.split(" ")
+            self._fail(NOT_UTF8)
         self._closed = True
-        return (
-            len(words) == 12
-            and all(word in WORDLIST for word in words)
-            and words[:11] == original[:11]
-            and words[11] != original[11]
-            and validate_mnemonic(candidate)
-        )
+        return judge_phrase(candidate, self._original)
 
 
-def create_game(entropy=None):
+def create_game(exercise=EXERCISES[0], entropy=None):
+    if exercise not in EXERCISES:
+        raise GameError(f"unknown exercise {exercise!r}; this kit has {', '.join(EXERCISES)}")
     return BuildGame(entropy)

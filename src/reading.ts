@@ -62,7 +62,7 @@ export const READING_DATA = {
       { paper: 'threshold', why: 'The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum.' },
     ],
     challenge: [
-      { paper: 'durashare', why: 'Its BIP-39 bit layout explains why fixing eleven words leaves exactly 128 checksum-valid choices for the final word.' },
+      { paper: 'durashare', why: 'It describes how BIP-39 turns 128 to 256 random bits into 12 to 24 words, each word standing for its number in a fixed list of 2,048 words.' },
     ],
   },
   labels: {

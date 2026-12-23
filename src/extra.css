@@ -1136,3 +1136,9 @@ button.bip39-bit--one {
   .challenge-callout,
   .reading-section { width: min(100% - 1rem, 1180px); }
 }
+
+/* Challenge panel: code in the worked solution and the game record takes the panel's size, without chips,
+   and no code font joins -> or == into one sign that a beginner cannot type. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
