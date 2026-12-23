@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-13",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json. The first four records were taken from the citations and the 13 December 2026 Crossref check already recorded in this repository; no new lookup was made for them. The records checked on 23 December 2026 were taken from OpenAlex, as each record's metadataSource says.",
   "records": [
     {
       "doi": "10.1145/3319535.3354236",
@@ -66,6 +66,64 @@
       "citation": "Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174.",
       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1515/tmmp-2016-0030",
+      "title": "Speed Optimizations in Bitcoin Key Recovery Attacks",
+      "authors": [
+        "Nicolas Courtois",
+        "Guangyan Song",
+        "Ryan Castellucci"
+      ],
+      "year": 2016,
+      "venue": "Tatra Mountains Mathematical Publications",
+      "pages": "55-68",
+      "catalogId": "EP2016-0103",
+      "citation": "Nicolas Courtois, Guangyan Song and Ryan Castellucci, “Speed Optimizations in Bitcoin Key Recovery Attacks,” Tatra Mountains Mathematical Publications, vol. 67, no. 1, 2016, pp. 55–68.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/tmmp-2016-0030",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/3830454.3832700",
+      "title": "MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks",
+      "authors": [
+        "Jiwoo Baek",
+        "Daehyeon Bae",
+        "Gyusang Kim",
+        "Gilsang Ahn",
+        "Insup Lee",
+        "Sujin Park",
+        "Seokhie Hong",
+        "HeeSeok Kim"
+      ],
+      "year": 2026,
+      "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "1627-1639",
+      "catalogId": "CL19697",
+      "citation": "Jiwoo Baek, Daehyeon Bae, Gyusang Kim, Gilsang Ahn, Insup Lee, Sujin Park, Seokhie Hong and HeeSeok Kim, “MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks,” Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security, 2026, pp. 1627–1639.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3830454.3832700",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.14722/ndss.2026.242854",
+      "title": "CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets",
+      "authors": [
+        "Hui Jiang",
+        "Zhenrui Zhang",
+        "Xiang Li",
+        "Yan Li",
+        "Anpeng Zhou",
+        "Chenghui Wu",
+        "Man Hou",
+        "Jia Zhang",
+        "Zongpeng Li"
+      ],
+      "year": 2026,
+      "venue": "Proceedings 2026 Network and Distributed System Security Symposium",
+      "catalogId": "CL11496",
+      "citation": "Hui Jiang, Zhenrui Zhang, Xiang Li, Yan Li, Anpeng Zhou, Chenghui Wu, Man Hou, Jia Zhang and Zongpeng Li, “CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets,” Proceedings 2026 Network and Distributed System Security Symposium, 2026.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2026.242854",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

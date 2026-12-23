@@ -21,16 +21,19 @@ const markup = page.slice(
 );
 
 describe('Further reading data', () => {
-  it('pins the four verified DOIs and one official no-DOI source in order', () => {
+  it('pins the seven verified DOIs and one official no-DOI source in order', () => {
     expect(READING_LIST.map((record) => record.doi ?? record.officialSource)).toEqual([
       '10.1145/3319535.3354236',
       '10.1145/3460120.3484807',
       '10.1007/978-3-662-47854-7_31',
       'https://eprint.iacr.org/2026/2300',
       '10.1007/978-3-319-39555-5_9',
+      '10.1515/tmmp-2016-0030',
+      '10.1145/3830454.3832700',
+      '10.14722/ndss.2026.242854',
     ]);
     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
-      'EP2019-0698', 'EP2021-1287', 'EP2014-0998', 'CL2611', 'CL4252',
+      'EP2019-0698', 'EP2021-1287', 'EP2014-0998', 'CL2611', 'CL4252', 'EP2016-0103', 'CL19697', 'CL11496',
     ]);
   });
 

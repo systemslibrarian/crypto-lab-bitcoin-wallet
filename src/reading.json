@@ -41,5 +41,29 @@
     "catalogId": "CL4252",
     "checkedUtc": "2026-12-13",
     "note": "Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum."
+  },
+  {
+    "label": "Exhibits 1–2 — key and address pipeline, Safety boundaries",
+    "citation": "Nicolas Courtois, Guangyan Song and Ryan Castellucci, “Speed Optimizations in Bitcoin Key Recovery Attacks,” Tatra Mountains Mathematical Publications, vol. 67, no. 1, 2016, pp. 55–68.",
+    "doi": "10.1515/tmmp-2016-0030",
+    "catalogId": "EP2016-0103",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibits 1–2 — key and address pipeline: It benchmarks implementations of secp256k1, the curve that turns the private key into the public key in Exhibit 1, and its own faster implementation scans the Bitcoin blockchain for weak keys faster than any earlier one. Safety boundaries: The brain-wallet passwords it cracked show that a key made from a password instead of fresh random bytes is not secure in practice, even for quite complex passwords."
+  },
+  {
+    "label": "Exhibits 3–5 — BIP-39 and HD wallet, Safety boundaries",
+    "citation": "Jiwoo Baek, Daehyeon Bae, Gyusang Kim, Gilsang Ahn, Insup Lee, Sujin Park, Seokhie Hong and HeeSeok Kim, “MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks,” Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security, 2026, pp. 1627–1639.",
+    "doi": "10.1145/3830454.3832700",
+    "catalogId": "CL19697",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibits 3–5 — BIP-39 and HD wallet: It shows that BIP-39's efficiency-oriented guidance for looking up words can lead to implementations whose execution varies with the secret word, and it recovers all 24 words of a Trezor One phrase from the electromagnetic leakage of the device's mnemonic integrity check, in most trials from a single trace. Safety boundaries: The hardware wallets this page recommends for real funds keep keys away from a compromised computer, but this attack needs only temporary physical access to the device and no change to its firmware."
+  },
+  {
+    "label": "Safety boundaries",
+    "citation": "Hui Jiang, Zhenrui Zhang, Xiang Li, Yan Li, Anpeng Zhou, Chenghui Wu, Man Hou, Jia Zhang and Zongpeng Li, “CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets,” Proceedings 2026 Network and Distributed System Security Symposium, 2026.",
+    "doi": "10.14722/ndss.2026.242854",
+    "catalogId": "CL11496",
+    "checkedUtc": "2026-12-23",
+    "note": "Safety boundaries: It measures credential-theft phishing against cryptocurrency wallets, in which websites and applications that mimic real wallets get victims to enter their wallet credentials so that attackers can move their funds; in a six-month deployment its detector found 5,138 such websites and 10,612 such applications, the kind of theft behind this page's rule never to enter a real seed phrase into a website."
   }
 ]
