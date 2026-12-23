@@ -26,15 +26,15 @@ You win a game when all three rules hold:
 2. the last word is different from the last word of this game's phrase;
 3. the BIP-39 checksum accepts the new phrase.
 
-A call to `oracle.info` with another argument, a second call, or an answer that is not bytes, has the wrong length or is not valid UTF-8 ends the game as an error, also when your program catches the error. As on the page, `oracle` has only the `info` method, and the helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill` are in scope.
+A call to `oracle.info` with another argument, a second call, or an answer that is not bytes, has the wrong length or is not valid UTF-8 ends the game as an error, also when your program catches the error. An error ends the whole run and gives no success rate, as on the page. As on the page, your program runs in a separate Python process. It reaches the game only through `oracle.info`, the only method of `oracle`, and each game may take at most 4 seconds. The helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill` are in scope.
 
-## What to expect
+## Predict before you run
 
-The worked solution tries every other last word and wins every game. A random different last word wins 127 times out of 2,047 (about 6.2%): with the first eleven words fixed, exactly 128 last words pass the checksum, and one of them is the original word. A win shows that the checksum accepts a phrase; it does not show that the phrase belongs to your wallet.
+How many of the 2,048 words can be the last word after the first eleven words and still pass the checksum? How often would a random different last word win? Write down your answers, then compare them with what your program measures. A win shows that the checksum accepts a phrase; it does not show that the phrase belongs to your wallet.
 
 ## What is in the kit
 
-- `run_game.py`: plays fresh games with your program and counts the wins.
+- `run_game.py`: plays fresh games with your program, which it runs in a separate Python process, and counts the wins.
 - `oracle.py`: the game itself, with the same rules and messages as the page.
 - `starters/build_input.py`: the starting point, with one `# TODO`.
 - `solutions/checksum_alternate.py`: the worked solution, with comments.

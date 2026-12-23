@@ -68,7 +68,7 @@ export function mountBitcoinWalletChallenge(panel: HTMLElement): void {
       steps: [
         'Predict how many last words pass the checksum when the first eleven words stay the same.',
         'Run the worked solution on several new phrases.',
-        'Change it to return a random different last word, and compare how often it wins with 127/2,047.',
+        'Change it to return a random different last word, run 100 games, and compare how often it wins with your prediction.',
         'Explain why a valid checksum catches most typing mistakes but does not prove that a phrase belongs to your wallet.',
       ],
       handIn: 'Hand in your Python code, the file from "Export experiment JSON" (it holds your prediction, the wins and the interval), and one sentence on the difference between "the checksum accepts this phrase" and "this is my wallet".',
