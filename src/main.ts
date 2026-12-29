@@ -152,7 +152,9 @@ function installLearningAdditions(root: HTMLDivElement): void {
       void mountChallenge();
     }
   }, { rootMargin: '300px 0px' });
-  observer.observe(challenge);
+  // An observer reports only changes, so a reader who jumps past the Challenge (find in page, or a reload
+  // that keeps the place) never brings it near the screen. Watching what follows it loads the panel for them too.
+  for (const block of [challenge, ...document.querySelectorAll('#further-reading, .related-demos, .scripture-footer')]) observer.observe(block);
 }
 
 function boot(): void {
