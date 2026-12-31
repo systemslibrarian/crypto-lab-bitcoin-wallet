@@ -111,7 +111,7 @@ try {
       throw new Error(`"${mutation.name}" did not change the production artifact`);
     }
     const mutantTest = run('npx', ['vitest', 'run', testFile, '-t', mutation.owner]);
-    const output = mutantTest.stdout + mutantTest.stderr;
+    const output = (mutantTest.stdout + mutantTest.stderr).replace(/\x1b\[[0-9;]*m/g, '');
     record.killed = mutantTest.status !== 0 && output.includes(mutation.owner) && /AssertionError|expected .* to/.test(output);
     evidence.mutations.push(record);
     console.log(`${record.killed ? 'KILLED' : 'MISSED'}: ${mutation.name} (${mutation.owner})`);
